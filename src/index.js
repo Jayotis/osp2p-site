@@ -102,6 +102,54 @@ export default {
       return json({ok: true});
     }
 
+    // App links: these let Android (and later iOS) open
+    // https://osp2p.com/o#<code> links in the OSP app itself (ADR 0039
+    // section 4 in the OSP repository). Served here, not as static files,
+    // so both come as JSON, which Apple's file name doesn't say.
+    if (url.pathname === "/.well-known/assetlinks.json") {
+      return appLinks(ANDROID_APP_LINKS);
+    }
+    if (url.pathname === "/.well-known/apple-app-site-association") {
+      return appLinks(APPLE_APP_SITE_ASSOCIATION);
+    }
+
     return env.ASSETS.fetch(request);
   },
 };
+
+// The OSP app's package and the SHA-256 of its release signing certificate,
+// which every installed copy of the app carries.
+const ANDROID_APP_LINKS = [
+  {
+    relation: ["delegate_permission/common.handle_all_urls"],
+    target: {
+      namespace: "android_app",
+      package_name: "io.github.jayotis.osp_app",
+      sha256_cert_fingerprints: [
+        "82:1A:DA:F4:CB:CF:C9:46:75:1C:57:22:7A:46:9E:BB:64:6E:0D:C9:A8:E2:A2:69:C0:12:CC:34:1C:2F:60:5C",
+      ],
+    },
+  },
+];
+
+// Ready for iOS universal links; the app doesn't claim the domain yet.
+const APPLE_APP_SITE_ASSOCIATION = {
+  applinks: {
+    details: [
+      {
+        appIDs: ["38V39L4AU4.io.github.jayotis.ospApp"],
+        components: [{"/": "/o", comment: "OSP codes: https://osp2p.com/o#<code>"}],
+      },
+    ],
+  },
+};
+
+function appLinks(body) {
+  return new Response(JSON.stringify(body), {
+    headers: {
+      "Content-Type": "application/json",
+      "Cache-Control": "public, max-age=3600",
+      "X-Content-Type-Options": "nosniff",
+    },
+  });
+}
