@@ -103,6 +103,8 @@ h3{font-size:20px;letter-spacing:-.015em}
 }
 .lede{font-size:21px;color:#cbd6ec;max-width:710px;margin:27px 0}
 .hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.source-mirrors{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:14px 0 0;color:var(--muted);font-size:14px}
+.source-mirrors a{color:var(--cyan);text-decoration:underline;text-underline-offset:3px}
 .button{
   position:relative;
   display:inline-flex;
@@ -414,7 +416,7 @@ footer{
 .footer-brand{display:flex;align-items:center;gap:12px}
 .footer-brand img{border-radius:10px}
 footer p{margin:3px 0 0;font-size:14px}
-.footer-links{display:flex;gap:18px;align-items:center}
+.footer-links{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
 
 @keyframes float{
   0%,100%{transform:translateY(0) rotate(-.4deg)}
